@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="SentinelX network monitor preview">
+  <rect width="480" height="270" fill="#09090c"/>
+  <g stroke="#D4AF37" stroke-opacity=".18" fill="none">
+    <circle cx="240" cy="126" r="36"/><circle cx="240" cy="126" r="68"/><circle cx="240" cy="126" r="100"/>
+    <path d="M120 126h240M240 20v212"/>
+  </g>
+  <path d="M240 126 L310 68" stroke="#F3D574" stroke-width="2"/>
+  <circle cx="240" cy="126" r="8" fill="#D4AF37"/>
+  <circle cx="290" cy="84" r="5" fill="#F3D574"/>
+  <circle cx="186" cy="96" r="5" fill="#D4AF37"/>
+  <circle cx="278" cy="166" r="5" fill="#D4AF37"/>
+  <circle cx="194" cy="164" r="5" fill="#d9534f"/>
+  <text x="240" y="248" fill="#A8A49B" font-family="monospace" font-size="11" text-anchor="middle">LAN MONITOR · DEVICE ACCESS CONTROL</text>
+</svg>

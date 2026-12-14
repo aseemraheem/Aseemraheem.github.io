@@ -1,89 +1,348 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aseem Raheem | Computer Science Student & Developer</title>
-<meta name="description" content="Portfolio of Aseem Raheem, a Computer Science student at SMIU, Karachi, interested in Python, web development, AI, graphic design and digital marketing.">
-<meta name="theme-color" content="#090909">
-<meta property="og:title" content="Aseem Raheem | Portfolio">
-<meta property="og:description" content="Computer Science student building Python, web and AI projects with a creative eye.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="assets/images/aseem-raheem-profile.jpg">
-<!-- TODO: after deploying, add: <meta property="og:url" content="https://aseemraheem.github.io/"> -->
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aseem Raheem | Computer Science Student, AI &amp; Python Developer</title>
+  <meta name="description" content="Portfolio of Aseem Raheem — Computer Science student at SMIU, Karachi, building AI, Python, cybersecurity, and full-stack web projects alongside graphic design and digital marketing.">
+  <meta name="keywords" content="Aseem Raheem, Computer Science Student, Python Developer, AI Enthusiast, Cybersecurity, Web Developer, Graphic Designer, Digital Marketing, SMIU, Karachi, Portfolio">
+  <meta name="author" content="Aseem Raheem">
+  <meta name="theme-color" content="#070709">
+  <link rel="canonical" href="https://aseemraheem.github.io/">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Aseem Raheem | Computer Science Student &amp; Developer">
+  <meta property="og:description" content="Explore all projects, skills, and GitHub activity of Aseem Raheem — AI, Python, cybersecurity, full-stack web, and creative design.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aseemraheem.github.io/">
+  <meta property="og:image" content="https://aseemraheem.github.io/assets/profile.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aseem Raheem | Portfolio">
+  <meta name="twitter:description" content="Computer Science student building AI, Python, cybersecurity, and web applications.">
+  <meta name="twitter:image" content="https://aseemraheem.github.io/assets/profile.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="top">
-  <div class="wrap nav-in">
-    <a class="logo" href="#home" aria-label="Aseem Raheem, home">Aseem</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
-    <nav id="menu" aria-label="Main">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-<main id="main">
-<section id="home" class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-t">
-      <h3 class="hello">Hello, I'm</h3>
-      <h1>Aseem Raheem</h1>
-      <h2 class="roles"><span id="role">Computer Science Student</span><b class="caret" aria-hidden="true"></b></h2>
-      <p class="lead">I'm a Computer Science student exploring Python development, web technologies, artificial intelligence, and creative digital solutions.</p>
-      <div class="social"><a class="btn btn-line sm" href="https://github.com/aseemraheem" target="_blank" rel="noopener">GitHub</a><a class="btn btn-line sm" href="mailto:aseemraheem10@gmail.com">Email</a></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-in">
+      <a class="logo" href="#home" aria-label="Aseem Raheem, home">
+        <span class="logo-mark" aria-hidden="true">AR</span>
+        <span class="logo-text">Aseem Raheem</span>
+      </a>
+      <button class="burger" id="burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#github">GitHub</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a class="btn btn-gold sm" href="#contact">Contact</a>
+      </nav>
     </div>
-    <div class="photo"><img
-  src="aseem-raheem-profile.jpg"
-  alt="Aseem Raheem"
-  class="profile-image"
-></div>
-</section>
+  </header>
 
-<section id="about" class="sec"><div class="wrap">
-  <h2 class="title">About Me</h2>
-  <div class="about">
-    <div class="photo sq"><img
-  src="aseem-raheem-profile.jpg"alt="Aseem Raheem"class="profile-image"width="900" height="900" loading="lazy"></div>
-    <div>
-      <h3>Computer Science Student</h3>
-      <p>I'm a Computer Science student at Sindh Madressatul Islam University, Karachi, with a strong interest in Python, AI and software development. I enjoy building practical projects, from voice assistants to web tools, and learning new technologies along the way.</p>
-      <p>Alongside coding, I work in graphic design and digital marketing, including SEO and content strategy. I like combining technology with creativity to turn ideas into digital experiences.</p>
+  <main id="main">
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Karachi, Pakistan &middot; SMIU Computer Science
+          </div>
+          <h1>Aseem Raheem</h1>
+          <p class="roles" aria-live="polite">
+            <span class="role-prefix"></span><span id="role">Computer Science Student</span><b class="caret" aria-hidden="true"></b>
+          </p>
+          <p class="role-pills" aria-label="Core disciplines">
+            <span>Computer Science Student</span>
+            <span>AI &amp; Python Enthusiast</span>
+            <span>Graphic Designer</span>
+            <span>Digital Marketing Enthusiast</span>
+          </p>
+          <p class="lead">
+            I design and build practical software across Artificial Intelligence, Python automation, cybersecurity, and full-stack web development &mdash; pairing technical problem-solving with a creative eye for visual design and digital strategy.
+          </p>
+          <div class="actions">
+            <a class="btn btn-gold" href="#projects">Explore Projects</a>
+            <a class="btn btn-line" href="#github">GitHub Activity</a>
+            <a class="btn btn-ghost" href="https://github.com/aseemraheem/aseemraheem/blob/main/Aseem_Raheem.pdf" target="_blank" rel="noopener noreferrer">View Resume (PDF)</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-stat">
+              <strong id="hero-repo-count">13</strong>
+              <span>Public Repositories</span>
+            </div>
+            <div class="meta-stat">
+              <strong>100</strong>
+              <span>Yearly Contributions</span>
+            </div>
+            <div class="meta-stat">
+              <strong>2025&ndash;2029</strong>
+              <span>BS CS &middot; SMIU</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-frame">
+            <div class="portrait-ring" aria-hidden="true"></div>
+            <img src="assets/profile.jpg" alt="Portrait of Aseem Raheem" width="460" height="460" fetchpriority="high">
+            <div class="portrait-badge">
+              <span class="badge-dot" aria-hidden="true"></span>
+              Open to Collaborations
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="sec alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Introduction</p>
+          <h2>About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-photo-card reveal">
+            <div class="about-photo-wrap">
+              <img src="assets/profile.jpg" alt="Aseem Raheem" width="460" height="460" decoding="async">
+            </div>
+            <div class="about-facts">
+              <div><span>Based in</span><strong>Sukkur &amp; Karachi, Pakistan</strong></div>
+              <div><span>University</span><strong>Sindh Madressatul Islam University</strong></div>
+              <div><span>Degree</span><strong>BS Computer Science (2025&ndash;2029)</strong></div>
+              <div><span>Languages</span><strong>Sindhi, Urdu, English</strong></div>
+            </div>
+          </div>
+
+          <div class="about-body reveal">
+            <h3>Building practical software with a blend of engineering and creativity.</h3>
+            <p>
+              I'm a Computer Science student at <strong>Sindh Madressatul Islam University (SMIU)</strong> in Karachi, passionate about Artificial Intelligence, Python development, information security, and modern web technologies.
+            </p>
+            <p>
+              I learn best by building end-to-end projects &mdash; from AI-driven search and facial recognition systems to two-factor authentication apps, local network monitors, and clean web tools. Alongside software engineering, I work as a freelance graphic designer and digital marketer, helping clients craft visual identities and manage their online presence.
+            </p>
+            <div class="about-pillars">
+              <article class="pillar">
+                <h4>AI &amp; Search Systems</h4>
+                <p>Exploring computer vision, OpenAI-compatible agents, and classical search algorithms like A*, BFS, and DFS.</p>
+              </article>
+              <article class="pillar">
+                <h4>Python &amp; Web Engineering</h4>
+                <p>Building practical applications with Python, Flask, FastAPI, TypeScript, React, Next.js, and SQL databases.</p>
+              </article>
+              <article class="pillar">
+                <h4>Security Fundamentals</h4>
+                <p>Implementing TOTP two-factor authentication, bcrypt hashing, JWT sessions, and network monitoring concepts.</p>
+              </article>
+              <article class="pillar">
+                <h4>Design &amp; Digital Growth</h4>
+                <p>Creating posters, branding assets, SEO audits, and content strategies for local and online clients.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Capabilities</p>
+          <h2>Technical &amp; Creative Skills</h2>
+          <p class="intro">Core languages, frameworks, security concepts, and design tools backed directly by my repositories and freelance work.</p>
+        </div>
+        <div class="grid2" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="sec alt">
+      <div class="wrap">
+        <div class="sec-head projects-head">
+          <div>
+            <p class="kicker">Open-Source Portfolio</p>
+            <h2>All GitHub Projects</h2>
+            <p class="intro">
+              Every public repository from <a href="https://github.com/aseemraheem?tab=repositories" target="_blank" rel="noopener noreferrer">@aseemraheem</a>, enriched with real documentation and automatically synced with the GitHub API for newly published repositories.
+            </p>
+          </div>
+          <div class="repo-sync-status" id="repo-sync-status">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="repo-count-label">13 Repositories Loaded</span>
+          </div>
+        </div>
+
+        <div class="proj-controls" aria-label="Filter and search projects">
+          <div class="filter-pills" id="project-filters" role="tablist" aria-label="Project categories"></div>
+          <label class="search-box" aria-label="Search repositories">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input id="project-search" type="search" placeholder="Search repos, Python, Flask, Next.js..." autocomplete="off">
+          </label>
+        </div>
+
+        <div class="grid3" id="projects-grid"></div>
+        <p class="empty-state" id="projects-empty" hidden>No repositories match your current filter or search query.</p>
+
+        <div class="more">
+          <a class="btn btn-line" href="https://github.com/aseemraheem?tab=repositories" target="_blank" rel="noopener noreferrer">Browse All Repositories on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB ACTIVITY -->
+    <section id="github" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Open-Source Activity</p>
+          <h2>GitHub Statistics &amp; Contributions</h2>
+          <p class="intro">Real contribution history, repository metrics, language distribution, and earned GitHub achievements.</p>
+        </div>
+
+        <div class="stats-grid" id="github-stats"></div>
+
+        <div class="card heatmap-card reveal">
+          <div class="heatmap-head">
+            <div>
+              <h3>Contribution Activity (Last 12 Months)</h3>
+              <p class="muted" id="contrib-summary">100 contributions across 13 public repositories</p>
+            </div>
+            <div class="heatmap-legend" aria-label="Contribution intensity legend">
+              <span>Less</span>
+              <i class="lvl-0"></i>
+              <i class="lvl-1"></i>
+              <i class="lvl-2"></i>
+              <i class="lvl-3"></i>
+              <i class="lvl-4"></i>
+              <span>More</span>
+            </div>
+          </div>
+          <div class="heatmap-scroll">
+            <div class="heatmap-grid" id="contrib-heatmap" role="img" aria-label="GitHub 52-week contribution heatmap"></div>
+          </div>
+          <p class="heatmap-tooltip muted" id="heatmap-tooltip">Hover over any square to inspect date activity.</p>
+        </div>
+
+        <div class="grid2 gh-bottom">
+          <article class="card reveal">
+            <h3>Language Footprint</h3>
+            <p class="muted mb-sm">Share of code across public repositories.</p>
+            <div class="lang-bar" id="lang-bar" aria-hidden="true"></div>
+            <ul class="lang-list" id="lang-list"></ul>
+          </article>
+
+          <article class="card reveal">
+            <h3>Earned GitHub Achievements</h3>
+            <p class="muted mb-sm">Milestones earned on <a href="https://github.com/aseemraheem" target="_blank" rel="noopener noreferrer">github.com/aseemraheem</a>.</p>
+            <div class="achievements-list" id="achievements-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="sec alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Practical Background</p>
+          <h2>Experience &amp; Training</h2>
+          <p class="intro">Hands-on freelance creative work and formal technical training.</p>
+        </div>
+        <div class="grid3" id="exp-grid"></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="sec">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker">Academic Path</p>
+          <h2>Education</h2>
+        </div>
+        <div class="edu-timeline" id="edu-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="sec alt">
+      <div class="wrap contact">
+        <div class="contact-info">
+          <p class="kicker">Connect</p>
+          <h2>Let's Work Together</h2>
+          <p class="intro">Have a software project, AI collaboration, graphic design brief, or digital marketing inquiry? Reach out directly by email or connect through my verified profiles.</p>
+
+          <div class="email-box card">
+            <div>
+              <span class="muted small-label">Direct Email</span>
+              <strong id="email-display">aseemraheem10@gmail.com</strong>
+            </div>
+            <button class="btn btn-line sm" id="copy-email" type="button">Copy Email</button>
+          </div>
+
+          <div class="contact-links" id="contact-links"></div>
+        </div>
+
+        <form id="contact-form" class="card contact-form" novalidate>
+          <h3>Send a Message</h3>
+          <p class="muted form-sub">Composes a pre-filled email in your mail client, with instant copy fallback.</p>
+          <label>
+            Your Name
+            <input name="name" type="text" placeholder="e.g. Ali Khan" required autocomplete="name">
+          </label>
+          <label>
+            Your Email
+            <input name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="5" placeholder="Tell me about your project or idea..." required></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit">Open in Email App</button>
+            <button class="btn btn-line" id="copy-message" type="button">Copy Message</button>
+          </div>
+          <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>&copy; <span id="year"></span> Aseem Raheem &middot; Built with precision in black &amp; gold.</p>
+      <nav aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#github">GitHub</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-  </div>
-</div></section>
+  </footer>
 
-<section id="education" class="sec alt"><div class="wrap">
-  <h2 class="title">My Education</h2>
-  <div class="grid2 edu">
-    <article class="card reveal"><h3>Bachelor's studies</h3><p>Computer Science at Sindh Madressatul Islam University (SMIU), Karachi, Pakistan.</p><p class="muted" id="edu-dates"></p></article>
-    <article class="card reveal"><h3>Self-directed learning</h3><p>Python, AI and machine learning, APIs, automation, web development, Git and GitHub.</p></article>
-  </div>
-</div></section>
-
-<section id="skills" class="sec"><div class="wrap">
-  <h2 class="title">My Skills</h2>
-  <div class="grid4" id="skills-grid"></div>
-</div></section>
-
-<section id="projects" class="sec alt"><div class="wrap">
-  <h2 class="title">My Projects</h2>
-  <p class="intro">Here are some of the projects I've built, from my public GitHub repositories.</p>
-  <div class="grid3" id="projects-grid"></div>
-</div></section>
-
-<section id="contact" class="sec"><div class="wrap center">
-  <p class="label">Let's Connect</p>
-  <h2 class="title">Contact Me</h2>
-  <p class="intro">Have a project, collaboration, development or design idea? I'd like to hear about it.</p>
-  <div class="actions" id="contact-links"></div>
-</div></section>
-</main>
-
-<footer class="foot"><div class="wrap"><p>&copy; <span id="year"></span> Aseem Raheem | All Rights Reserved.</p></div></footer>
-<a href="#top" class="totop" id="totop" aria-label="Back to top" hidden>&uarr;</a>
-<script src="script.js"></script>
+  <a href="#top" class="totop" id="totop" aria-label="Back to top" hidden>&uarr;</a>
+  <script src="script.js"></script>
 </body>
 </html>

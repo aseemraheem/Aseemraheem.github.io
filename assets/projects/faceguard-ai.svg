@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="FaceGuard AI biometric scan preview">
+  <rect width="480" height="270" fill="#09090c"/>
+  <g stroke="#D4AF37" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M165 72V48h24M315 72V48h-24M165 186v24h24M315 186v24h-24"/>
+  </g>
+  <circle cx="240" cy="116" r="36" fill="none" stroke="#F3D574" stroke-width="2" stroke-opacity=".8"/>
+  <path d="M196 184c6-28 24-40 44-40s38 12 44 40" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  <line x1="168" y1="126" x2="312" y2="126" stroke="#F3D574" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="240" y="242" fill="#A8A49B" font-family="monospace" font-size="11" text-anchor="middle">OPENCV · DEEPFACE · LIVENESS CHECK</text>
+</svg>

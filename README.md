@@ -1,100 +1,36 @@
 # Aseem Raheem — Personal Portfolio
 
-Welcome to my personal portfolio website! I'm **Aseem Raheem**, a Computer Science student at Sindh Madressatul Islam University (SMIU), Karachi, Pakistan, interested in Python development, web technologies, artificial intelligence, graphic design, and digital marketing.
+Personal developer portfolio hosted on GitHub Pages at **[aseemraheem.github.io](https://aseemraheem.github.io/)**.
 
-🌐 **Live Portfolio:** [https://aseemraheem.github.io/](https://aseemraheem.github.io/)
+## Highlights
 
-💻 **GitHub Profile:** [github.com/aseemraheem](https://github.com/aseemraheem)
+- **Premium Black & Gold Theme** — Responsive, accessible obsidian-and-gold design built with semantic HTML5, modern CSS3, and modular vanilla JavaScript.
+- **Exact GitHub Profile Integration** — Uses the authentic profile photo stored locally in `assets/profile.jpg`.
+- **All Public Repositories + Live Sync** — Showcases all 13 public GitHub repositories (`ThreatPath-AI`, `2FA-Security-System-`, `SentinelX`, `FaceGuard-AI`, `Smart-AI-Chatbot`, `spendwise-expense-tracker`, `resume-analyzer`, `Website-SEO-Auditor`, `Jarvis-2.0`, `Smart-Public-Safety-Alert`, `Computer-Network-Client-Server`, `Aseemraheem.github.io`, `aseemraheem`) with category filtering, search, and automatic GitHub API merging for future public repositories.
+- **GitHub Activity Analytics** — Repository statistics, 52-week contribution heatmap, language distribution, and earned GitHub achievements (`Pull Shark`, `Quickdraw`).
+- **Authentic Background** — Accurate education timeline (SMIU, Karachi), freelance graphic design and digital marketing experience, verified social links, and interactive contact options.
 
-## About the Project
-
-This portfolio showcases my background, education, technical skills, personal projects, and interests in development and creative digital work.
-
-It serves as a central place to explore my projects, learn about my skills, and connect with me.
-
-## Features
-
-- **Modern Black-and-Gold Design** — A clean, dark interface with gold accents.
-- **Responsive Layout** — Designed to work across desktop, tablet, and mobile screens.
-- **About Me** — An introduction to my background and interests.
-- **Education** — Information about my Computer Science studies at SMIU.
-- **Skills Section** — Programming, web development, AI fundamentals, graphic design, and digital marketing.
-- **Projects Showcase** — Selected projects linked to their GitHub repositories.
-- **Contact Section** — A way to get in touch.
-- **Interactive Elements** — Navigation, buttons, and smooth page interactions.
-
-## Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
-- Git and GitHub
-- GitHub Pages for hosting
-
-## Project Structure
+## Structure
 
 ```text
 Aseemraheem.github.io/
 ├── index.html
 ├── style.css
 ├── script.js
-├── assets/
-│   ├── images/
-│   │   └── aseem-raheem-profile.jpg
-│   └── projects/
-└── README.md
+├── .nojekyll
+├── README.md
+└── assets/
+    ├── favicon.svg
+    ├── profile.jpg
+    └── projects/
 ```
-
-*The assets folders contain images used by the website where applicable.*
 
 ## Run Locally
 
-To run the website on your computer:
+Open `index.html` with VS Code **Live Server** or run:
 
-1. Clone the repository:
+```powershell
+python -m http.server 8000
+```
 
-   ```bash
-   git clone https://github.com/aseemraheem/Aseemraheem.github.io.git
-   ```
-
-2. Open the project folder in Visual Studio Code.
-3. Install the **Live Server** extension if you haven't already.
-4. Open `index.html`.
-5. Right-click and select **Open with Live Server**.
-
-Your browser will open a local version of the portfolio.
-
-## Deployment
-
-This website is hosted using GitHub Pages.
-
-To publish updates:
-
-1. Commit the updated website files to the repository's `main` branch.
-2. Open the repository's **Settings → Pages**.
-3. Configure deployment from `main` and the root folder (`/(root)`).
-4. Wait for GitHub Pages to publish the changes.
-
-The live website is available at:
-
-**[https://aseemraheem.github.io/](https://aseemraheem.github.io/)**
-
-## Future Improvements
-
-- Improve the portfolio with new projects.
-- Continue refining the mobile experience.
-- Add more project details and demonstrations when available.
-- Update my skills and learning journey as I progress.
-
-## Author
-
-**Aseem Raheem**
-
-Computer Science Student | Python Developer | Web Developer | Graphic Designer | Digital Marketing Enthusiast
-
-- **Portfolio:** [aseemraheem.github.io](https://aseemraheem.github.io/)
-- **GitHub:** [@aseemraheem](https://github.com/aseemraheem)
-
----
-
-*Built to showcase my projects, share what I'm learning, and document my journey in Computer Science and technology.*
+Then visit `http://localhost:8000`.

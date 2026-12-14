@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="InfoSecLab 2FA preview">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131318"/><stop offset="1" stop-color="#070709"/></linearGradient></defs>
+  <rect width="480" height="270" fill="url(#bg)"/>
+  <rect x="112" y="34" width="256" height="202" rx="16" fill="#0d0d11" stroke="#D4AF37" stroke-opacity=".45" stroke-width="1.5"/>
+  <path d="M240 60l30 12v22c0 20-12 36-30 44-18-8-30-24-30-44V72l30-12z" fill="rgba(212,175,55,0.12)" stroke="#D4AF37" stroke-width="2.5"/>
+  <path d="M229 98l8 8 16-18" fill="none" stroke="#F3D574" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(150,154)">
+    <rect x="0" y="0" width="24" height="32" rx="5" fill="#17171f" stroke="#D4AF37" stroke-opacity=".6"/>
+    <rect x="30" y="0" width="24" height="32" rx="5" fill="#17171f" stroke="#D4AF37" stroke-opacity=".6"/>
+    <rect x="60" y="0" width="24" height="32" rx="5" fill="#17171f" stroke="#D4AF37" stroke-opacity=".6"/>
+    <rect x="96" y="0" width="24" height="32" rx="5" fill="#17171f" stroke="#D4AF37" stroke-opacity=".6"/>
+    <rect x="126" y="0" width="24" height="32" rx="5" fill="#17171f" stroke="#D4AF37" stroke-opacity=".6"/>
+    <rect x="156" y="0" width="24" height="32" rx="5" fill="#17171f" stroke="#D4AF37" stroke-opacity=".6"/>
+    <g fill="#F3D574" font-family="monospace" font-size="16" font-weight="700" text-anchor="middle">
+      <text x="12" y="21">4</text><text x="42" y="21">8</text><text x="72" y="21">2</text>
+      <text x="108" y="21">9</text><text x="138" y="21">1</text><text x="168" y="21">7</text>
+    </g>
+  </g>
+  <text x="240" y="216" fill="#A8A49B" font-family="monospace" font-size="11" text-anchor="middle">RFC 6238 TOTP · BCRYPT · JWT</text>
+</svg>

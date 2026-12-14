@@ -1,93 +1,891 @@
-/* ===== EDIT THIS SECTION: all your content lives here ===== */
+/* ==========================================================================
+   Aseem Raheem — Portfolio Data & Interactive Controller
+   ========================================================================== */
+
+const GITHUB_USER = "aseemraheem";
+const REPOS_API = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`;
+const USER_API = `https://api.github.com/users/${GITHUB_USER}`;
+const CACHE_KEY = "ar_github_sync_v2";
+const CACHE_TTL_MS = 15 * 60 * 1000;
+
 const PROFILE = {
+  name: "Aseem Raheem",
+  email: "aseemraheem10@gmail.com",
   github: "https://github.com/aseemraheem",
-  email: "aseemraheem10@gmail.com",   // taken from your public GitHub README; change if needed
   instagram: "https://instagram.com/mr.aseem_raheem",
   devto: "https://dev.to/aseem_raheem",
-  eduDates: ""                        // e.g. "2024 - Present"; empty shows nothing
+  resumePdf: "https://github.com/aseemraheem/aseemraheem/blob/main/Aseem_Raheem.pdf"
 };
-const SKILLS = ["Python","HTML5","CSS3","JavaScript","Web Development","AI Fundamentals","Automation","APIs","Git","GitHub","Adobe Photoshop","Adobe Illustrator","Graphic Design","SEO","Social Media Marketing","C++ Programming","SQL & Database Basics","Object-Oriented Programming (OOP)","Responsive Web Design","Problem-Solving & Debugging"];
-// Verified from the public repositories. Add "demo": "https://..." only for a working live demo.
-const PROJECTS = [
-  {title:"JARVIS 2.0", repo:"https://github.com/aseemraheem/Jarvis-2.0", glyph:"J",
-   desc:"An AI-powered personal voice assistant built with Python, automation and intelligent APIs.", tags:["Python","AI","Automation","APIs"]},
-  {title:"Website SEO Auditor", repo:"https://github.com/aseemraheem/Website-SEO-Auditor", glyph:"SEO",
-   desc:"A lightweight Flask-based tool: enter a website URL and get an automated audit through a simple web interface.", tags:["Python","Flask","HTML","CSS"]},
-  {title:"SpendWise", repo:"https://github.com/aseemraheem/spendwise-expense-tracker", glyph:"$",
-   desc:"A modern expense tracking web app to manage income, expenses and savings.", tags:["HTML","CSS","JavaScript"]},
-  {title:"Resume Analyzer", repo:"https://github.com/aseemraheem/resume-analyzer", glyph:"CV",
-   desc:"Scanline: a Flask app that compares a CV with a job description using local rule-based analysis and reports ATS score, matched and missing skills, and suggestions.", tags:["Python","Flask","SQLite","JavaScript"]},
-  {title:"Smart Public Safety Alert", repo:"https://github.com/aseemraheem/Smart-Public-Safety-Alert", glyph:"!",
-   desc:"An AI-powered public safety alert and prediction system for detecting potential threats and improving emergency response.", tags:["Python","AI"]},
-  // NEEDS REVIEW: paste the real repository URL into repo below. Until then the card shows "Link coming soon".
-  // Description and tags are based on your brief (C++, TCP, Winsock2); check them against the repo README.
-  {title:"Client Server Communication System", repo:"https://github.com/aseemraheem/Computer-Network-Client-Server", img:"client-server.svg",
-   desc:"A C++ client and server application demonstrating client-server communication over TCP using Winsock2.", tags:["C++","TCP/IP","Winsock2"]},
-  
+
+const ROLES = [
+  "Computer Science Student",
+  "AI & Python Enthusiast",
+  "Graphic Designer",
+  "Digital Marketing Enthusiast"
 ];
-const ROLES = ["Python Developer","Web Developer","Graphic Designer","Digital Marketing Enthusiast"];
-/* ===== END EDIT SECTION ===== */
 
-const $ = (s, r=document) => r.querySelector(s);
-const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h !== undefined) e.innerHTML = h; return e; };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SKILL_GROUPS = [
+  {
+    title: "Programming & CS Fundamentals",
+    badge: "Core Code",
+    meters: [
+      { name: "Python", note: "Primary language (59.7% of GitHub code)", pct: 88 },
+      { name: "C++ & Systems (Winsock2 / OOP)", note: "Network & CS coursework", pct: 74 },
+      { name: "SQL & Databases (SQLite / PostgreSQL)", note: "App persistence & schemas", pct: 76 }
+    ],
+    chips: ["Python 3", "C++", "TypeScript", "JavaScript", "SQL", "OOP", "Graph Search (A*, BFS, DFS)"]
+  },
+  {
+    title: "Web & Full-Stack Development",
+    badge: "Frontend & APIs",
+    meters: [
+      { name: "HTML5, CSS3 & Responsive UI", note: "Portfolio, SpendWise & dashboards", pct: 86 },
+      { name: "Flask & FastAPI Backends", note: "REST APIs, Jinja2 & auditing tools", pct: 82 },
+      { name: "React, Next.js & Tailwind CSS", note: "ThreatPath AI & InfoSecLab 2FA", pct: 75 }
+    ],
+    chips: ["HTML5", "CSS3", "Flask", "FastAPI", "React 19", "Next.js", "Tailwind CSS", "REST APIs"]
+  },
+  {
+    title: "AI, Computer Vision & Security",
+    badge: "Applied Tech",
+    meters: [
+      { name: "AI Agents & LLM Integration", note: "OpenAI Agents SDK, Groq API, Speech", pct: 80 },
+      { name: "Computer Vision & Biometrics", note: "OpenCV, DeepFace, MediaPipe", pct: 76 },
+      { name: "Cybersecurity & Auth Systems", note: "TOTP (RFC 6238), bcrypt, JWT, Scapy", pct: 78 }
+    ],
+    chips: ["OpenAI Agents SDK", "Groq API", "OpenCV", "DeepFace", "MediaPipe", "bcrypt", "JWT", "TOTP", "Scapy"]
+  },
+  {
+    title: "Graphic Design, Marketing & Tools",
+    badge: "Creative & Workflow",
+    meters: [
+      { name: "Adobe Photoshop, Illustrator & Canva", note: "Freelance branding & social media", pct: 86 },
+      { name: "SEO & Digital Marketing", note: "On-page audits, PPC & LinkedIn growth", pct: 82 },
+      { name: "Git & GitHub Workflows", note: "Version control & GitHub Pages", pct: 84 }
+    ],
+    chips: ["Adobe Photoshop", "Adobe Illustrator", "Canva", "SEO Auditing", "Social Media Marketing", "Content Strategy", "Git", "GitHub"]
+  }
+];
 
-try {
-  const sg = $("#skills-grid");
-  SKILLS.forEach(n => sg.append(el("div","card skill reveal",`<h3>${esc(n)}</h3>`)));
-  const pg = $("#projects-grid");
-  PROJECTS.forEach(p => {
-    const demo = p.demo ? `<a class="btn btn-gold sm" href="${esc(p.demo)}" target="_blank" rel="noopener">Live Demo</a>` : "";
-    pg.append(el("article","card proj reveal",
-      `<div class="thumb" aria-hidden="true">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:esc(p.glyph)}</div><div class="proj-b"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
-       <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
-       <div class="btns">${demo}${p.repo?`<a class="btn btn-line sm" href="${esc(p.repo)}" target="_blank" rel="noopener">View on GitHub</a>`:`<span class="btn btn-line sm off" aria-disabled="true">Link coming soon</span>`}</div></div>`));
-  });
-  // Education dates and contact links
-  $("#edu-dates").textContent = PROFILE.eduDates;
-  const links = [["Email","mailto:"+PROFILE.email],["GitHub",PROFILE.github],["Instagram",PROFILE.instagram],["DEV Community",PROFILE.devto]];
-  $("#contact-links").innerHTML = links.map(([n,u],i)=>`<a class="btn ${i?"btn-line":"btn-gold"}" href="${esc(u)}" ${u.startsWith("http")?'target="_blank" rel="noopener"':""}>${n}</a>`).join("");
-  $("#year").textContent = new Date().getFullYear();
-} catch (e) { console.error("Content render failed:", e); }
+/* All 13 verified public repositories from github.com/aseemraheem.
+   New public repositories created in the future are automatically merged via the GitHub API. */
+const CURATED_REPOS = [
+  {
+    name: "ThreatPath-AI",
+    title: "ThreatPath AI",
+    category: "AI & Vision",
+    img: "assets/projects/threatpath-ai.svg",
+    desc: "Enterprise textile production failure analysis and recovery system using A*, BFS, and DFS search algorithms paired with FastAPI, Next.js, and OpenAI Agents SDK.",
+    tags: ["Python", "FastAPI", "Next.js", "TypeScript", "A* / BFS / DFS"],
+    stars: 1,
+    forks: 0,
+    featured: true
+  },
+  {
+    name: "2FA-Security-System-",
+    title: "InfoSecLab 2FA Security System",
+    category: "Security & Systems",
+    img: "assets/projects/2fa-security.svg",
+    desc: "Full-stack Two-Factor Authentication web app implementing RFC 6238 TOTP QR enrollment, bcrypt password hashing, signed HTTP-only JWT cookies, rate limiting, and audit logs.",
+    tags: ["TypeScript", "Next.js", "React", "TOTP / JWT", "PostgreSQL"],
+    demo: "https://2fa-security-system.vercel.app",
+    stars: 1,
+    forks: 0,
+    featured: true
+  },
+  {
+    name: "SentinelX",
+    title: "SentinelX Network Monitor",
+    category: "Security & Systems",
+    img: "assets/projects/sentinelx.svg",
+    desc: "Local network monitoring and device access control dashboard built with Python, Flask, Scapy, and SQLite to observe connected LAN devices and manage access.",
+    tags: ["Python", "Flask", "Scapy", "SQLite", "Cybersecurity"],
+    stars: 1,
+    forks: 0
+  },
+  {
+    name: "FaceGuard-AI",
+    title: "FaceGuard AI",
+    category: "AI & Vision",
+    img: "assets/projects/faceguard-ai.svg",
+    desc: "Biometric facial recognition and access control desktop application with camera registration, blink/head-movement liveness checks, and encrypted biometric storage.",
+    tags: ["Python", "OpenCV", "DeepFace", "MediaPipe", "CustomTkinter"],
+    stars: 1,
+    forks: 0
+  },
+  {
+    name: "Smart-AI-Chatbot",
+    title: "Smart AI Chatbot",
+    category: "AI & Vision",
+    img: "assets/projects/smart-ai-chatbot.svg",
+    desc: "Conversational AI assistant built with Python, Flask, and Groq / OpenAI-compatible APIs featuring a clean web chat interface and real-time response handling.",
+    tags: ["Python", "Flask", "JavaScript", "Groq API", "HTML/CSS"],
+    stars: 1,
+    forks: 0
+  },
+  {
+    name: "spendwise-expense-tracker",
+    title: "SpendWise Expense Tracker",
+    category: "Web & Full-Stack",
+    img: "assets/projects/spendwise-demo.svg",
+    desc: "Single-page personal finance ledger for tracking income, expenses, monthly category budgets, interactive Chart.js analytics, multi-currency display, and CSV export.",
+    tags: ["HTML5", "CSS3", "JavaScript", "Chart.js", "LocalStorage"],
+    demo: "https://spendwisebudget.netlify.app",
+    stars: 2,
+    forks: 0,
+    pinned: true
+  },
+  {
+    name: "resume-analyzer",
+    title: "Scanline Resume Analyzer",
+    category: "Python Tools",
+    img: "assets/projects/resume-analyzer.svg",
+    desc: "Offline Flask application that parses PDF/DOCX resumes and compares them against job descriptions using rule-based analysis for ATS score, missing skills, and Markdown reports.",
+    tags: ["Python", "Flask", "SQLite", "JavaScript", "ATS Analysis"],
+    stars: 1,
+    forks: 0,
+    pinned: true
+  },
+  {
+    name: "Website-SEO-Auditor",
+    title: "Website SEO Auditor",
+    category: "Python Tools",
+    img: "assets/projects/seo-auditor.svg",
+    desc: "Lightweight Flask web auditing tool powered by BeautifulSoup and Requests to inspect URLs for meta tags, headings, HTTPS status, and on-page SEO fundamentals.",
+    tags: ["Python", "Flask", "BeautifulSoup", "HTML/CSS", "SEO"],
+    stars: 1,
+    forks: 0,
+    pinned: true
+  },
+  {
+    name: "Jarvis-2.0",
+    title: "JARVIS 2.0 Voice Assistant",
+    category: "AI & Vision",
+    img: "assets/projects/jarvis-2.svg",
+    desc: "Python voice assistant combining SpeechRecognition, pyttsx3 text-to-speech, Wikipedia lookup, and browser automation for hands-free everyday commands.",
+    tags: ["Python", "SpeechRecognition", "pyttsx3", "Automation"],
+    stars: 1,
+    forks: 0,
+    pinned: true
+  },
+  {
+    name: "Smart-Public-Safety-Alert",
+    title: "Smart Public Safety Alert",
+    category: "Python Tools",
+    img: "assets/projects/smart-public-safety-demo.png",
+    desc: "Object-oriented Python 4-way traffic controller simulation featuring AI density-based green prioritization alongside instant emergency and priority vehicle overrides.",
+    tags: ["Python", "OOP", "Colorama", "Simulation"],
+    stars: 2,
+    forks: 0,
+    pinned: true
+  },
+  {
+    name: "Computer-Network-Client-Server",
+    title: "Client-Server Screen Sharing",
+    category: "Security & Systems",
+    img: "assets/projects/client-server.svg",
+    desc: "C++ Computer Networks application using Winsock2 and full-duplex TCP sockets to capture and transmit live client screen frames to a remote server.",
+    tags: ["C++", "Winsock2", "TCP/IP", "Sockets"],
+    stars: 1,
+    forks: 0,
+    pinned: true
+  },
+  {
+    name: "Aseemraheem.github.io",
+    title: "Personal Developer Portfolio",
+    category: "Web & Full-Stack",
+    img: "assets/projects/portfolio-site.svg",
+    desc: "This responsive black-and-gold personal portfolio hosted on GitHub Pages with dynamic repository syncing, interactive filtering, and GitHub contribution analytics.",
+    tags: ["HTML5", "CSS3", "JavaScript", "GitHub API", "GitHub Pages"],
+    demo: "https://aseemraheem.github.io",
+    stars: 1,
+    forks: 0
+  },
+  {
+    name: "aseemraheem",
+    title: "GitHub Profile & Showcase",
+    category: "Web & Full-Stack",
+    img: "assets/projects/github-profile.svg",
+    desc: "Central GitHub profile README documenting my Computer Science learning path, tech stack badges, featured projects, analytics, and downloadable CV.",
+    tags: ["Markdown", "GitHub Actions", "Documentation"],
+    stars: 2,
+    forks: 0
+  }
+];
 
-// Mobile menu
-const burger = $("#burger"), menu = $("#menu");
-const setMenu = open => { menu.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
-burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
-menu.addEventListener("click", e => { if (e.target.tagName === "A") setMenu(false); });
-document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+const GITHUB_BASELINE = {
+  repos: 13,
+  stars: 16,
+  contributions: 100,
+  followers: 5,
+  contribStartDate: "2025-12-14",
+  contribLevels:
+    "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000344201000000000000000000000000000000000000000000010000000000000000040001000000000000000000000000000100001000031300013000",
+  languages: [
+    { name: "Python", pct: 59.7, color: "#D4AF37" },
+    { name: "TypeScript", pct: 27.2, color: "#5FA8D3" },
+    { name: "HTML", pct: 4.7, color: "#E07A5F" },
+    { name: "JavaScript", pct: 3.2, color: "#F3D574" },
+    { name: "C++", pct: 2.9, color: "#9C89B8" },
+    { name: "CSS", pct: 2.4, color: "#52B788" }
+  ],
+  achievements: [
+    {
+      code: "PS",
+      name: "Pull Shark",
+      desc: "Earned on GitHub for successfully merging pull requests into repositories."
+    },
+    {
+      code: "QD",
+      name: "Quickdraw",
+      desc: "Earned on GitHub for closing an issue or pull request within five minutes of opening."
+    }
+  ]
+};
 
-// Role text (static if reduced motion)
-const roleEl = $("#role");
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  let i = 0, j = ROLES[0].length, del = true;
-  const tick = () => {
-    const w = ROLES[i];
-    roleEl.textContent = w.slice(0, j);
-    if (del && j > 0) { j--; setTimeout(tick, 40); }
-    else if (del) { del = false; i = (i+1) % ROLES.length; setTimeout(tick, 300); }
-    else if (j < ROLES[i].length) { j++; setTimeout(tick, 70); }
-    else { del = true; setTimeout(tick, 1600); }
-  };
-  setTimeout(tick, 1600);
+const EXPERIENCE = [
+  {
+    period: "2023 – Present",
+    role: "Freelance Graphic Designer",
+    org: "Local & Online Clients",
+    bullets: [
+      "Design social media posts, posters, banners, promotional graphics, and branding assets.",
+      "Translate client briefs into cohesive, publication-ready visual layouts on schedule."
+    ]
+  },
+  {
+    period: "2024 – Present",
+    role: "Freelance Digital Marketer",
+    org: "LinkedIn & Local Clients",
+    bullets: [
+      "Manage social media content calendars, online brand presence, and audience engagement.",
+      "Support SEO fundamentals, campaign messaging, and LinkedIn profile positioning."
+    ]
+  },
+  {
+    period: "Completed",
+    role: "Diploma in Information Technology (DIT)",
+    org: "Technical Training",
+    bullets: [
+      "Completed foundational training in IT systems, MS Office productivity, and programming concepts.",
+      "Applied core computing workflows across academic and freelance technical projects."
+    ]
+  }
+];
+
+const EDUCATION = [
+  {
+    degree: "Bachelor in Computer Science",
+    school: "Sindh Madressatul Islam University (SMIU), Karachi, Pakistan",
+    years: "2025 – Expected 2029",
+    detail: "Undergraduate Computer Science coursework alongside independent builds in Python, AI, cybersecurity, and web engineering."
+  },
+  {
+    degree: "Intermediate in Computer Science",
+    school: "Govt. Islamia Science College, Sukkur",
+    years: "2022 – 2024",
+    detail: "Pre-engineering and foundational computer science studies."
+  },
+  {
+    degree: "Matriculation in Science",
+    school: "Hira Grammar Public High School",
+    years: "2021 – 2022",
+    detail: "Secondary school certificate in science subjects."
+  }
+];
+
+/* ==========================================================================
+   DOM Helpers & State
+   ========================================================================== */
+const $ = (selector, root = document) => root.querySelector(selector);
+
+const esc = (str) =>
+  String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[ch]));
+
+let allProjects = CURATED_REPOS.map((repo) => ({
+  ...repo,
+  url: `https://github.com/${GITHUB_USER}/${repo.name}`
+}));
+let activeCategory = "All";
+let searchQuery = "";
+let observer = null;
+
+function observeReveals(root = document) {
+  const nodes = root.querySelectorAll(".reveal:not(.in)");
+  if (!nodes.length) return;
+  if ("IntersectionObserver" in window) {
+    if (!observer) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+    }
+    nodes.forEach((n) => observer.observe(n));
+  } else {
+    nodes.forEach((n) => n.classList.add("in"));
+  }
 }
 
-// Reveal on scroll (content stays visible if IntersectionObserver is missing)
-const items = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
-  items.forEach(i => io.observe(i));
-} else items.forEach(i => i.classList.add("in"));
+/* ==========================================================================
+   Render Sections
+   ========================================================================== */
+function renderSkills() {
+  const grid = $("#skills-grid");
+  if (!grid) return;
 
-// Back to top
-const toTop = $("#totop");
-addEventListener("scroll", () => { toTop.hidden = scrollY < 600; }, {passive:true});
+  grid.innerHTML = SKILL_GROUPS.map(
+    (group) => `
+      <article class="card reveal">
+        <div class="skill-card-head">
+          <h3>${esc(group.title)}</h3>
+          <span class="skill-cat-tag">${esc(group.badge)}</span>
+        </div>
+        <div class="skill-bars">
+          ${group.meters
+            .map(
+              (m) => `
+              <div>
+                <div class="skill-meter-top">
+                  <span>${esc(m.name)}</span>
+                  <span>${esc(m.note)}</span>
+                </div>
+                <div class="skill-track" role="progressbar" aria-valuenow="${m.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(m.name)} focus">
+                  <div class="skill-fill" style="width:${m.pct}%"></div>
+                </div>
+              </div>`
+            )
+            .join("")}
+        </div>
+        <div class="skill-chips">
+          ${group.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("")}
+        </div>
+      </article>`
+  ).join("");
+}
 
+function makeFallbackThumb(name, lang) {
+  const label = esc((name || "Repository").slice(0, 22));
+  const sub = esc((lang || "GitHub Repository").toUpperCase());
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270"><rect width="480" height="270" fill="#09090c"/><rect x="44" y="42" width="392" height="186" rx="14" fill="#121218" stroke="#D4AF37" stroke-opacity=".45"/><text x="240" y="130" fill="#F3D574" font-family="Georgia,serif" font-size="22" font-weight="700" text-anchor="middle">${label}</text><text x="240" y="162" fill="#A8A49B" font-family="monospace" font-size="12" text-anchor="middle">${sub}</text></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
 
-// Highlight the nav link of the section in view
-const links = [...document.querySelectorAll("#menu a")];
-const secs = links.map(a => document.querySelector(a.getAttribute("href")));
-addEventListener("scroll", () => {
-  let cur = 0; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 140) cur = i; });
-  links.forEach((a, i) => a.classList.toggle("active", i === cur));
-}, {passive:true});
+function renderProjectFilters() {
+  const container = $("#project-filters");
+  if (!container) return;
+
+  const categories = ["All", "AI & Vision", "Security & Systems", "Web & Full-Stack", "Python Tools"];
+  container.innerHTML = categories
+    .map((cat) => {
+      const count = cat === "All" ? allProjects.length : allProjects.filter((p) => p.category === cat).length;
+      const isActive = activeCategory === cat;
+      return `<button class="filter-btn ${isActive ? "active" : ""}" type="button" role="tab" aria-selected="${isActive}" data-category="${esc(cat)}">${esc(cat)} (${count})</button>`;
+    })
+    .join("");
+}
+
+function renderProjects() {
+  const grid = $("#projects-grid");
+  const empty = $("#projects-empty");
+  const countLabel = $("#repo-count-label");
+  const heroCount = $("#hero-repo-count");
+  if (!grid) return;
+
+  if (heroCount) heroCount.textContent = String(allProjects.length);
+
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = allProjects.filter((p) => {
+    const catOk = activeCategory === "All" || p.category === activeCategory;
+    if (!catOk) return false;
+    if (!q) return true;
+    const hay = `${p.title} ${p.name} ${p.desc} ${(p.tags || []).join(" ")} ${p.category}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  if (countLabel) {
+    countLabel.textContent =
+      filtered.length === allProjects.length
+        ? `${allProjects.length} Public Repositories`
+        : `Showing ${filtered.length} of ${allProjects.length} Repositories`;
+  }
+
+  if (!filtered.length) {
+    grid.innerHTML = "";
+    if (empty) empty.hidden = false;
+    return;
+  }
+
+  if (empty) empty.hidden = true;
+
+  grid.innerHTML = filtered
+    .map((p) => {
+      const thumbSrc = p.img || makeFallbackThumb(p.title, (p.tags && p.tags[0]) || "Repo");
+      const starText = typeof p.stars === "number" ? `&#9733; ${p.stars}` : "";
+      const liveBadge = p.demo ? `<span class="pill-badge live">Live Demo</span>` : `<span class="pill-badge">${esc(p.category)}</span>`;
+      const demoBtn = p.demo
+        ? `<a class="btn btn-gold sm" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">Live Demo</a>`
+        : "";
+
+      return `
+        <article class="card proj reveal in">
+          <div class="proj-thumb">
+            <img src="${esc(thumbSrc)}" alt="${esc(p.title)} visual preview" decoding="async">
+            <div class="proj-badges">
+              ${liveBadge}
+              ${starText ? `<span class="pill-badge">${starText}</span>` : ""}
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-title-row">
+              <h3>${esc(p.title)}</h3>
+            </div>
+            <p class="repo-slug">${esc(GITHUB_USER)}/${esc(p.name)}</p>
+            <p class="proj-desc">${esc(p.desc)}</p>
+            <div class="tags">
+              ${(p.tags || []).slice(0, 5).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
+            </div>
+            <div class="proj-btns">
+              <a class="btn btn-line sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              ${demoBtn}
+            </div>
+          </div>
+        </article>`;
+    })
+    .join("");
+}
+
+function renderGitHubStats(stats = GITHUB_BASELINE) {
+  const statsGrid = $("#github-stats");
+  if (statsGrid) {
+    const items = [
+      { value: stats.repos, label: "Public Repositories" },
+      { value: stats.stars, label: "Total Repository Stars" },
+      { value: stats.contributions, label: "Contributions (Last Year)" },
+      { value: stats.followers, label: "GitHub Followers" }
+    ];
+    statsGrid.innerHTML = items
+      .map(
+        (item) => `
+        <div class="stat-card reveal">
+          <strong>${esc(item.value)}</strong>
+          <span>${esc(item.label)}</span>
+        </div>`
+      )
+      .join("");
+  }
+
+  const heatmap = $("#contrib-heatmap");
+  const tooltip = $("#heatmap-tooltip");
+  if (heatmap && !heatmap.dataset.ready) {
+    const start = new Date(`${GITHUB_BASELINE.contribStartDate}T00:00:00Z`);
+    const levels = GITHUB_BASELINE.contribLevels;
+    const frag = document.createDocumentFragment();
+    const levelDesc = ["No recorded", "Low", "Moderate", "High", "Peak"];
+
+    for (let i = 0; i < levels.length; i++) {
+      const d = new Date(start.getTime() + i * 86400000);
+      const dateStr = d.toISOString().slice(0, 10);
+      const lvl = Number(levels[i]) || 0;
+      const cell = document.createElement("span");
+      cell.className = `hm-cell lvl-${lvl}`;
+      cell.dataset.date = dateStr;
+      cell.dataset.level = String(lvl);
+      cell.title = `${dateStr}: ${levelDesc[lvl] || "Recorded"} activity`;
+      frag.appendChild(cell);
+    }
+    heatmap.appendChild(frag);
+    heatmap.dataset.ready = "true";
+
+    if (tooltip) {
+      heatmap.addEventListener("mouseover", (e) => {
+        const cell = e.target.closest(".hm-cell");
+        if (!cell) return;
+        const lvl = Number(cell.dataset.level) || 0;
+        tooltip.textContent = `${cell.dataset.date} — ${levelDesc[lvl]} contribution activity`;
+      });
+    }
+  }
+
+  const langBar = $("#lang-bar");
+  const langList = $("#lang-list");
+  if (langBar && langList) {
+    langBar.innerHTML = GITHUB_BASELINE.languages
+      .map((l) => `<span style="width:${l.pct}%;background:${l.color}" title="${esc(l.name)} ${l.pct}%"></span>`)
+      .join("");
+
+    langList.innerHTML = GITHUB_BASELINE.languages
+      .map(
+        (l) => `
+        <li>
+          <span class="lang-name"><i class="lang-dot" style="background:${l.color}"></i>${esc(l.name)}</span>
+          <span class="muted">${l.pct}%</span>
+        </li>`
+      )
+      .join("");
+  }
+
+  const achList = $("#achievements-list");
+  if (achList) {
+    achList.innerHTML = GITHUB_BASELINE.achievements
+      .map(
+        (a) => `
+        <div class="achievement">
+          <div class="ach-icon" aria-hidden="true">${esc(a.code)}</div>
+          <div>
+            <h4>${esc(a.name)}</h4>
+            <p>${esc(a.desc)}</p>
+          </div>
+        </div>`
+      )
+      .join("");
+  }
+
+  observeReveals();
+}
+
+function renderExperienceAndEducation() {
+  const expGrid = $("#exp-grid");
+  if (expGrid) {
+    expGrid.innerHTML = EXPERIENCE.map(
+      (item) => `
+        <article class="card exp-card reveal">
+          <span class="exp-period">${esc(item.period)}</span>
+          <h3>${esc(item.role)}</h3>
+          <p class="exp-org">${esc(item.org)}</p>
+          <ul>
+            ${item.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}
+          </ul>
+        </article>`
+    ).join("");
+  }
+
+  const eduGrid = $("#edu-grid");
+  if (eduGrid) {
+    eduGrid.innerHTML = EDUCATION.map(
+      (item) => `
+        <article class="card edu-item reveal">
+          <div>
+            <h3>${esc(item.degree)}</h3>
+            <p><strong>${esc(item.school)}</strong></p>
+            <p>${esc(item.detail)}</p>
+          </div>
+          <span class="edu-years">${esc(item.years)}</span>
+        </article>`
+    ).join("");
+  }
+}
+
+function renderContactLinks() {
+  const container = $("#contact-links");
+  if (!container) return;
+
+  const links = [
+    { label: "GitHub Profile", url: PROFILE.github, primary: true },
+    { label: "Instagram", url: PROFILE.instagram },
+    { label: "DEV Community", url: PROFILE.devto },
+    { label: "Resume (PDF)", url: PROFILE.resumePdf }
+  ];
+
+  container.innerHTML = links
+    .map(
+      (l) =>
+        `<a class="btn ${l.primary ? "btn-gold" : "btn-line"} sm" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`
+    )
+    .join("");
+}
+
+/* ==========================================================================
+   Scalable Live GitHub Sync (merges any new public repositories automatically)
+   ========================================================================== */
+function inferCategory(repo) {
+  const text = `${repo.name} ${repo.description || ""} ${(repo.topics || []).join(" ")} ${repo.language || ""}`.toLowerCase();
+  if (/(ai|vision|face|bot|ml|search|jarvis|speech)/.test(text)) return "AI & Vision";
+  if (/(security|2fa|auth|network|socket|sentinel|cyber)/.test(text)) return "Security & Systems";
+  if (repo.language === "Python") return "Python Tools";
+  return "Web & Full-Stack";
+}
+
+function applyGitHubSync(userData, reposData) {
+  if (!Array.isArray(reposData) || !reposData.length) return;
+
+  const curatedMap = new Map(CURATED_REPOS.map((r) => [r.name.toLowerCase(), r]));
+  const merged = [];
+
+  // Keep curated ordering first, enriched with live GitHub stars/forks/urls
+  CURATED_REPOS.forEach((cur) => {
+    const live = reposData.find((r) => r.name.toLowerCase() === cur.name.toLowerCase());
+    if (live) {
+      merged.push({
+        ...cur,
+        url: live.html_url || `https://github.com/${GITHUB_USER}/${cur.name}`,
+        stars: typeof live.stargazers_count === "number" ? live.stargazers_count : cur.stars,
+        forks: typeof live.forks_count === "number" ? live.forks_count : cur.forks,
+        demo: cur.demo || (live.homepage && /^https?:\/\//i.test(live.homepage) ? live.homepage : undefined)
+      });
+    } else {
+      merged.push({ ...cur, url: `https://github.com/${GITHUB_USER}/${cur.name}` });
+    }
+  });
+
+  // Automatically include any newly published public repository
+  reposData.forEach((live) => {
+    if (live.private || curatedMap.has(live.name.toLowerCase())) return;
+    const tags = [];
+    if (live.language) tags.push(live.language);
+    if (Array.isArray(live.topics)) {
+      live.topics.slice(0, 4).forEach((t) => {
+        if (!tags.includes(t)) tags.push(t);
+      });
+    }
+    if (!tags.length) tags.push("GitHub");
+
+    let liveDemo;
+    if (live.homepage && /^https?:\/\//i.test(live.homepage)) {
+      liveDemo = live.homepage;
+    } else if (live.has_pages) {
+      liveDemo = `https://${GITHUB_USER}.github.io/${live.name}/`;
+    }
+
+    merged.push({
+      name: live.name,
+      title: live.name.replace(/[-_]+/g, " ").trim(),
+      category: inferCategory(live),
+      desc: live.description || "Public GitHub repository by Aseem Raheem.",
+      tags,
+      url: live.html_url,
+      demo: liveDemo,
+      stars: live.stargazers_count || 0,
+      forks: live.forks_count || 0
+    });
+  });
+
+  allProjects = merged;
+  const totalStars = merged.reduce((sum, r) => sum + (r.stars || 0), 0);
+
+  renderProjectFilters();
+  renderProjects();
+  renderGitHubStats({
+    ...GITHUB_BASELINE,
+    repos: userData && typeof userData.public_repos === "number" ? userData.public_repos : merged.length,
+    stars: totalStars,
+    followers: userData && typeof userData.followers === "number" ? userData.followers : GITHUB_BASELINE.followers
+  });
+}
+
+async function syncGitHubLive() {
+  try {
+    const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (Date.now() - cached.ts < CACHE_TTL_MS) {
+        applyGitHubSync(cached.user, cached.repos);
+        return;
+      }
+    }
+
+    const [userRes, reposRes] = await Promise.all([fetch(USER_API), fetch(REPOS_API)]);
+    if (!reposRes.ok) return;
+    const repos = await reposRes.json();
+    const user = userRes.ok ? await userRes.json() : null;
+
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), user, repos }));
+    applyGitHubSync(user, repos);
+  } catch {
+    // Graceful silent fallback to verified baseline data when offline or rate-limited
+  }
+}
+
+/* ==========================================================================
+   Interactions & Initialization
+   ========================================================================== */
+function initNavigation() {
+  const burger = $("#burger");
+  const menu = $("#menu");
+  if (!burger || !menu) return;
+
+  const setMenu = (open) => {
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", String(open));
+  };
+
+  burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  menu.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenu(false);
+  });
+
+  const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
+  const sections = navLinks.map((a) => $(a.getAttribute("href")));
+
+  const updateActive = () => {
+    let cur = 0;
+    sections.forEach((sec, idx) => {
+      if (sec && sec.getBoundingClientRect().top < 160) cur = idx;
+    });
+    navLinks.forEach((a, idx) => a.classList.toggle("active", idx === cur));
+  };
+
+  window.addEventListener("scroll", updateActive, { passive: true });
+  updateActive();
+}
+
+function initBackToTop() {
+  const toTop = $("#totop");
+  if (!toTop) return;
+  const toggle = () => {
+    toTop.hidden = window.scrollY < 560;
+  };
+  window.addEventListener("scroll", toggle, { passive: true });
+  toggle();
+}
+
+function initRoleTyping() {
+  const roleEl = $("#role");
+  if (!roleEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  let roleIdx = 0;
+  let charIdx = ROLES[0].length;
+  let deleting = true;
+
+  const tick = () => {
+    const word = ROLES[roleIdx];
+    roleEl.textContent = word.slice(0, charIdx);
+    if (deleting && charIdx > 0) {
+      charIdx--;
+      setTimeout(tick, 38);
+    } else if (deleting) {
+      deleting = false;
+      roleIdx = (roleIdx + 1) % ROLES.length;
+      setTimeout(tick, 280);
+    } else if (charIdx < ROLES[roleIdx].length) {
+      charIdx++;
+      setTimeout(tick, 65);
+    } else {
+      deleting = true;
+      setTimeout(tick, 1700);
+    }
+  };
+
+  setTimeout(tick, 1700);
+}
+
+function initProjectControls() {
+  const filterWrap = $("#project-filters");
+  const searchInput = $("#project-search");
+
+  if (filterWrap) {
+    filterWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-category]");
+      if (!btn) return;
+      activeCategory = btn.dataset.category;
+      renderProjectFilters();
+      renderProjects();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProjects();
+    });
+  }
+}
+
+function initContactActions() {
+  const copyEmailBtn = $("#copy-email");
+  const form = $("#contact-form");
+  const copyMsgBtn = $("#copy-message");
+  const note = $("#form-note");
+
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(PROFILE.email);
+        copyEmailBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyEmailBtn.textContent = "Copy Email";
+        }, 2000);
+      } catch {
+        copyEmailBtn.textContent = PROFILE.email;
+      }
+    });
+  }
+
+  const readForm = () => {
+    if (!form) return null;
+    const name = form.elements.name.value.trim();
+    const email = form.elements.email.value.trim();
+    const message = form.elements.message.value.trim();
+    if (!name || !email || !message) {
+      note.textContent = "Please fill in your name, email, and message.";
+      return null;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      note.textContent = "Please enter a valid email address.";
+      return null;
+    }
+    return { name, email, message };
+  };
+
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = readForm();
+      if (!data) return;
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${data.name}`);
+      const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\n\n${data.message}`);
+      note.textContent = "Opening your default email app...";
+      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+    });
+  }
+
+  if (copyMsgBtn) {
+    copyMsgBtn.addEventListener("click", async () => {
+      const data = readForm();
+      if (!data) return;
+      const fullText = `To: ${PROFILE.email}\nFrom: ${data.name} (${data.email})\n\n${data.message}`;
+      try {
+        await navigator.clipboard.writeText(fullText);
+        note.textContent = "Message copied to clipboard! Paste it into any email client.";
+      } catch {
+        note.textContent = `Please email ${PROFILE.email} directly.`;
+      }
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const yearEl = $("#year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  renderSkills();
+  renderProjectFilters();
+  renderProjects();
+  renderGitHubStats();
+  renderExperienceAndEducation();
+  renderContactLinks();
+
+  observeReveals();
+  initNavigation();
+  initBackToTop();
+  initRoleTyping();
+  initProjectControls();
+  initContactActions();
+
+  syncGitHubLive();
+});
