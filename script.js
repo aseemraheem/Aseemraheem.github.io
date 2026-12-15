@@ -195,7 +195,7 @@ const CURATED_REPOS = [
     title: "Personal Developer Portfolio",
     category: "Web & Full-Stack",
     img: "assets/projects/portfolio-site.svg",
-    desc: "This responsive black-and-gold personal portfolio hosted on GitHub Pages with dynamic repository syncing, interactive filtering, and GitHub contribution analytics.",
+    desc: "This responsive Graphite, Teal & Cyan personal portfolio hosted on GitHub Pages with dynamic repository syncing, interactive filtering, and GitHub contribution analytics.",
     tags: ["HTML5", "CSS3", "JavaScript", "GitHub API", "GitHub Pages"],
     demo: "https://aseemraheem.github.io",
     stars: 1,
@@ -222,12 +222,12 @@ const GITHUB_BASELINE = {
   contribLevels:
     "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000344201000000000000000000000000000000000000000000010000000000000000040001000000000000000000000000000100001000031300013000",
   languages: [
-    { name: "Python", pct: 59.7, color: "#D4AF37" },
-    { name: "TypeScript", pct: 27.2, color: "#5FA8D3" },
-    { name: "HTML", pct: 4.7, color: "#E07A5F" },
-    { name: "JavaScript", pct: 3.2, color: "#F3D574" },
-    { name: "C++", pct: 2.9, color: "#9C89B8" },
-    { name: "CSS", pct: 2.4, color: "#52B788" }
+    { name: "Python", pct: 59.7, color: "#16C7C2" },
+    { name: "TypeScript", pct: 27.2, color: "#64E8E0" },
+    { name: "HTML", pct: 4.7, color: "#4EA8DE" },
+    { name: "JavaScript", pct: 3.2, color: "#93C5FD" },
+    { name: "C++", pct: 2.9, color: "#818CF8" },
+    { name: "CSS", pct: 2.4, color: "#34D399" }
   ],
   achievements: [
     {
@@ -379,7 +379,7 @@ function renderSkills() {
 function makeFallbackThumb(name, lang) {
   const label = esc((name || "Repository").slice(0, 22));
   const sub = esc((lang || "GitHub Repository").toUpperCase());
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270"><rect width="480" height="270" fill="#09090c"/><rect x="44" y="42" width="392" height="186" rx="14" fill="#121218" stroke="#D4AF37" stroke-opacity=".45"/><text x="240" y="130" fill="#F3D574" font-family="Georgia,serif" font-size="22" font-weight="700" text-anchor="middle">${label}</text><text x="240" y="162" fill="#A8A49B" font-family="monospace" font-size="12" text-anchor="middle">${sub}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270"><rect width="480" height="270" fill="#111820"/><rect x="44" y="42" width="392" height="186" rx="14" fill="#202B33" stroke="#16C7C2" stroke-opacity=".5"/><text x="240" y="130" fill="#64E8E0" font-family="system-ui,sans-serif" font-size="22" font-weight="700" text-anchor="middle">${label}</text><text x="240" y="162" fill="#AAB8C0" font-family="monospace" font-size="12" text-anchor="middle">${sub}</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 

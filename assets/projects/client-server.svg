@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" role="img" aria-label="Client connected to server"><rect width="400" height="150" fill="#101010"/><g fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="38" width="90" height="56" rx="6"/><path d="M70 112h30M85 94v18"/><rect x="270" y="26" width="84" height="26" rx="5"/><rect x="270" y="58" width="84" height="26" rx="5"/><rect x="270" y="90" width="84" height="26" rx="5"/><path d="M138 66h124" stroke-dasharray="6 6"/><path d="M252 58l10 8-10 8M148 74l-10-8 10-8"/></g><g fill="#D4AF37"><circle cx="286" cy="39" r="3"/><circle cx="286" cy="71" r="3"/><circle cx="286" cy="103" r="3"/></g><text x="85" y="138" font-family="system-ui,sans-serif" font-size="13" fill="#A3A3A3" text-anchor="middle">Client</text><text x="312" y="138" font-family="system-ui,sans-serif" font-size="13" fill="#A3A3A3" text-anchor="middle">Server</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Client connected to server">
+  <rect width="480" height="270" fill="#111820"/>
+  <g fill="none" stroke="#16C7C2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="58" y="78" width="108" height="68" rx="8" fill="#202B33" fill-opacity=".7"/>
+    <path d="M94 168h36M112 146v22"/>
+    <rect x="314" y="60" width="108" height="32" rx="6" fill="#202B33" fill-opacity=".7"/>
+    <rect x="314" y="102" width="108" height="32" rx="6" fill="#202B33" fill-opacity=".7"/>
+    <rect x="314" y="144" width="108" height="32" rx="6" fill="#202B33" fill-opacity=".7"/>
+    <path d="M178 118h124" stroke="#64E8E0" stroke-dasharray="6 6"/>
+    <path d="M292 110l10 8-10 8M188 126l-10-8 10-8" stroke="#64E8E0"/>
+  </g>
+  <g fill="#64E8E0"><circle cx="334" cy="76" r="3.5"/><circle cx="334" cy="118" r="3.5"/><circle cx="334" cy="160" r="3.5"/></g>
+  <text x="112" y="218" font-family="monospace" font-size="12" fill="#AAB8C0" text-anchor="middle">CLIENT</text>
+  <text x="368" y="218" font-family="monospace" font-size="12" fill="#AAB8C0" text-anchor="middle">SERVER · TCP</text>
+</svg>

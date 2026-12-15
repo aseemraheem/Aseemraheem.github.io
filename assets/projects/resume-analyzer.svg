@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="Scanline Resume Analyzer preview">
-  <rect width="480" height="270" fill="#09090c"/>
-  <rect x="96" y="38" width="150" height="190" rx="12" fill="#131318" stroke="#2d2d38"/>
-  <path d="M120 68h74M120 90h102M120 112h88M120 134h96M120 156h64" stroke="#D4AF37" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
-  <rect x="120" y="182" width="102" height="22" rx="6" fill="rgba(212,175,55,0.14)" stroke="#D4AF37" stroke-opacity=".5"/>
-  <circle cx="332" cy="126" r="52" fill="none" stroke="#24242d" stroke-width="10"/>
-  <circle cx="332" cy="126" r="52" fill="none" stroke="#D4AF37" stroke-width="10" stroke-dasharray="268 327" stroke-linecap="round" transform="rotate(-90 332 126)"/>
-  <text x="332" y="132" fill="#F3D574" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">86%</text>
-  <text x="332" y="206" fill="#A8A49B" font-family="monospace" font-size="11" text-anchor="middle">ATS MATCH SCORE</text>
+  <rect width="480" height="270" fill="#111820"/>
+  <rect x="96" y="38" width="150" height="190" rx="12" fill="#202B33" stroke="#2d3c47"/>
+  <path d="M120 68h74M120 90h102M120 112h88M120 134h96M120 156h64" stroke="#16C7C2" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>
+  <rect x="120" y="182" width="102" height="22" rx="6" fill="rgba(22,199,194,0.14)" stroke="#16C7C2" stroke-opacity=".55"/>
+  <circle cx="332" cy="126" r="52" fill="none" stroke="#202B33" stroke-width="10"/>
+  <circle cx="332" cy="126" r="52" fill="none" stroke="#16C7C2" stroke-width="10" stroke-dasharray="268 327" stroke-linecap="round" transform="rotate(-90 332 126)"/>
+  <text x="332" y="132" fill="#64E8E0" font-family="monospace" font-size="22" font-weight="700" text-anchor="middle">86%</text>
+  <text x="332" y="206" fill="#AAB8C0" font-family="monospace" font-size="11" text-anchor="middle">ATS MATCH SCORE</text>
 </svg>

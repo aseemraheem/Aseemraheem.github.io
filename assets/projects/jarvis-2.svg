@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="JARVIS 2.0 Voice Assistant preview">
-  <rect width="480" height="270" fill="#09090c"/>
-  <circle cx="240" cy="122" r="56" fill="none" stroke="#D4AF37" stroke-opacity=".28" stroke-width="2"/>
-  <circle cx="240" cy="122" r="42" fill="none" stroke="#F3D574" stroke-opacity=".7" stroke-width="2" stroke-dasharray="18 8"/>
-  <g stroke="#F3D574" stroke-width="4" stroke-linecap="round">
+  <rect width="480" height="270" fill="#111820"/>
+  <circle cx="240" cy="122" r="56" fill="none" stroke="#16C7C2" stroke-opacity=".3" stroke-width="2"/>
+  <circle cx="240" cy="122" r="42" fill="none" stroke="#64E8E0" stroke-opacity=".75" stroke-width="2" stroke-dasharray="18 8"/>
+  <g stroke="#64E8E0" stroke-width="4" stroke-linecap="round">
     <line x1="212" y1="112" x2="212" y2="132"/>
     <line x1="226" y1="100" x2="226" y2="144"/>
     <line x1="240" y1="90" x2="240" y2="154"/>
     <line x1="254" y1="102" x2="254" y2="142"/>
     <line x1="268" y1="114" x2="268" y2="130"/>
   </g>
-  <text x="240" y="220" fill="#F3D574" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">JARVIS 2.0</text>
-  <text x="240" y="242" fill="#A8A49B" font-family="monospace" font-size="11" text-anchor="middle">SPEECH RECOGNITION · TTS · AUTOMATION</text>
+  <text x="240" y="220" fill="#64E8E0" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle">JARVIS 2.0</text>
+  <text x="240" y="242" fill="#AAB8C0" font-family="monospace" font-size="11" text-anchor="middle">SPEECH RECOGNITION · TTS · AUTOMATION</text>
 </svg>

@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" role="img" aria-label="GitHub Profile README showcase">
-  <rect width="480" height="270" fill="#09090c"/>
-  <rect x="68" y="38" width="344" height="194" rx="14" fill="#121217" stroke="#2b2b36"/>
-  <text x="94" y="76" fill="#F3D574" font-family="monospace" font-size="14" font-weight="700">@aseemraheem / README.md</text>
+  <rect width="480" height="270" fill="#111820"/>
+  <rect x="68" y="38" width="344" height="194" rx="14" fill="#202B33" fill-opacity=".72" stroke="#2e3f4b"/>
+  <text x="94" y="76" fill="#64E8E0" font-family="monospace" font-size="14" font-weight="700">@aseemraheem / README.md</text>
   <g transform="translate(94,96)">
-    <rect x="0" y="0" width="292" height="14" rx="4" fill="#1e1e26"/>
-    <rect x="0" y="26" width="240" height="10" rx="4" fill="#2a2518"/>
-    <rect x="0" y="46" width="270" height="10" rx="4" fill="#2a2518"/>
-    <rect x="0" y="74" width="66" height="24" rx="6" fill="rgba(212,175,55,0.16)" stroke="#D4AF37" stroke-opacity=".5"/>
-    <rect x="78" y="74" width="66" height="24" rx="6" fill="rgba(212,175,55,0.16)" stroke="#D4AF37" stroke-opacity=".5"/>
-    <rect x="156" y="74" width="66" height="24" rx="6" fill="rgba(212,175,55,0.16)" stroke="#D4AF37" stroke-opacity=".5"/>
-    <rect x="234" y="74" width="58" height="24" rx="6" fill="rgba(212,175,55,0.16)" stroke="#D4AF37" stroke-opacity=".5"/>
+    <rect x="0" y="0" width="292" height="14" rx="4" fill="#2a3a45"/>
+    <rect x="0" y="26" width="240" height="10" rx="4" fill="#1a3d42"/>
+    <rect x="0" y="46" width="270" height="10" rx="4" fill="#1a3d42"/>
+    <rect x="0" y="74" width="66" height="24" rx="6" fill="rgba(22,199,194,0.16)" stroke="#16C7C2" stroke-opacity=".55"/>
+    <rect x="78" y="74" width="66" height="24" rx="6" fill="rgba(22,199,194,0.16)" stroke="#16C7C2" stroke-opacity=".55"/>
+    <rect x="156" y="74" width="66" height="24" rx="6" fill="rgba(22,199,194,0.16)" stroke="#16C7C2" stroke-opacity=".55"/>
+    <rect x="234" y="74" width="58" height="24" rx="6" fill="rgba(22,199,194,0.16)" stroke="#16C7C2" stroke-opacity=".55"/>
   </g>
 </svg>
