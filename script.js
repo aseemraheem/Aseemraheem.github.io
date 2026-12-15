@@ -347,8 +347,8 @@ function renderSkills() {
   if (!grid) return;
 
   grid.innerHTML = SKILL_GROUPS.map(
-    (group) => `
-      <article class="card reveal">
+    (group, idx) => `
+      <article class="card reveal" style="--stagger:${idx}">
         <div class="skill-card-head">
           <h3>${esc(group.title)}</h3>
           <span class="skill-cat-tag">${esc(group.badge)}</span>
@@ -430,17 +430,20 @@ function renderProjects() {
 
   if (empty) empty.hidden = true;
 
+  const ghIcon = `<svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>`;
+  const demoIcon = `<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>`;
+
   grid.innerHTML = filtered
-    .map((p) => {
+    .map((p, idx) => {
       const thumbSrc = p.img || makeFallbackThumb(p.title, (p.tags && p.tags[0]) || "Repo");
       const starText = typeof p.stars === "number" ? `&#9733; ${p.stars}` : "";
       const liveBadge = p.demo ? `<span class="pill-badge live">Live Demo</span>` : `<span class="pill-badge">${esc(p.category)}</span>`;
       const demoBtn = p.demo
-        ? `<a class="btn btn-gold sm" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">Live Demo</a>`
+        ? `<a class="btn btn-gold btn-demo sm" href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">${demoIcon}Live Demo</a>`
         : "";
 
       return `
-        <article class="card proj reveal in">
+        <article class="card proj reveal" style="--stagger:${idx % 6}">
           <div class="proj-thumb">
             <img src="${esc(thumbSrc)}" alt="${esc(p.title)} visual preview" decoding="async">
             <div class="proj-badges">
@@ -458,13 +461,15 @@ function renderProjects() {
               ${(p.tags || []).slice(0, 5).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
             </div>
             <div class="proj-btns">
-              <a class="btn btn-line sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              <a class="btn btn-line btn-repo sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${ghIcon}GitHub Repo</a>
               ${demoBtn}
             </div>
           </div>
         </article>`;
     })
     .join("");
+
+  observeReveals(grid);
 }
 
 function renderGitHubStats(stats = GITHUB_BASELINE) {
@@ -478,8 +483,8 @@ function renderGitHubStats(stats = GITHUB_BASELINE) {
     ];
     statsGrid.innerHTML = items
       .map(
-        (item) => `
-        <div class="stat-card reveal">
+        (item, idx) => `
+        <div class="stat-card reveal" style="--stagger:${idx}">
           <strong>${esc(item.value)}</strong>
           <span>${esc(item.label)}</span>
         </div>`
@@ -560,8 +565,8 @@ function renderExperienceAndEducation() {
   const expGrid = $("#exp-grid");
   if (expGrid) {
     expGrid.innerHTML = EXPERIENCE.map(
-      (item) => `
-        <article class="card exp-card reveal">
+      (item, idx) => `
+        <article class="card exp-card reveal" style="--stagger:${idx}">
           <span class="exp-period">${esc(item.period)}</span>
           <h3>${esc(item.role)}</h3>
           <p class="exp-org">${esc(item.org)}</p>
@@ -575,8 +580,8 @@ function renderExperienceAndEducation() {
   const eduGrid = $("#edu-grid");
   if (eduGrid) {
     eduGrid.innerHTML = EDUCATION.map(
-      (item) => `
-        <article class="card edu-item reveal">
+      (item, idx) => `
+        <article class="card edu-item reveal" style="--stagger:${idx}">
           <div>
             <h3>${esc(item.degree)}</h3>
             <p><strong>${esc(item.school)}</strong></p>
@@ -711,7 +716,108 @@ async function syncGitHubLive() {
 /* ==========================================================================
    Interactions & Initialization
    ========================================================================== */
+function initPreloader() {
+  const preloader = $("#preloader");
+  const finish = () => {
+    document.body.classList.add("is-loaded");
+    if (preloader) preloader.classList.add("done");
+  };
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    finish();
+    return;
+  }
+
+  requestAnimationFrame(() => {
+    setTimeout(finish, 340);
+  });
+}
+
+function initParticles() {
+  const canvas = $("#particle-bg");
+  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let rafId = null;
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener("resize", resize, { passive: true });
+
+  const count = width < 640 ? 18 : 34;
+  const particles = Array.from({ length: count }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.8 + 0.7,
+    vx: (Math.random() - 0.5) * 0.24,
+    vy: (Math.random() - 0.5) * 0.24 - 0.06,
+    alpha: Math.random() * 0.28 + 0.1,
+    cyan: Math.random() > 0.45
+  }));
+
+  const draw = () => {
+    ctx.clearRect(0, 0, width, height);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < -10) p.x = width + 10;
+      if (p.x > width + 10) p.x = -10;
+      if (p.y < -10) p.y = height + 10;
+      if (p.y > height + 10) p.y = -10;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.cyan ? `rgba(100, 232, 224, ${p.alpha})` : `rgba(22, 199, 194, ${p.alpha})`;
+      ctx.fill();
+    }
+    rafId = requestAnimationFrame(draw);
+  };
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden && !rafId) {
+      rafId = requestAnimationFrame(draw);
+    }
+  });
+
+  rafId = requestAnimationFrame(draw);
+}
+
+function initMagneticButtons() {
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    !window.matchMedia("(pointer: fine)").matches
+  ) {
+    return;
+  }
+
+  document.querySelectorAll(".magnetic").forEach((el) => {
+    el.addEventListener("mousemove", (e) => {
+      const rect = el.getBoundingClientRect();
+      const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+      const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+      el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+    });
+    el.addEventListener("mouseleave", () => {
+      el.style.transform = "";
+    });
+  });
+}
+
 function initNavigation() {
+  const header = $("#top");
   const burger = $("#burger");
   const menu = $("#menu");
   if (!burger || !menu) return;
@@ -732,7 +838,8 @@ function initNavigation() {
   const navLinks = [...menu.querySelectorAll('a[href^="#"]')];
   const sections = navLinks.map((a) => $(a.getAttribute("href")));
 
-  const updateActive = () => {
+  const onScroll = () => {
+    if (header) header.classList.toggle("scrolled", window.scrollY > 24);
     let cur = 0;
     sections.forEach((sec, idx) => {
       if (sec && sec.getBoundingClientRect().top < 160) cur = idx;
@@ -740,15 +847,18 @@ function initNavigation() {
     navLinks.forEach((a, idx) => a.classList.toggle("active", idx === cur));
   };
 
-  window.addEventListener("scroll", updateActive, { passive: true });
-  updateActive();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
 
 function initBackToTop() {
   const toTop = $("#totop");
   if (!toTop) return;
   const toggle = () => {
-    toTop.hidden = window.scrollY < 560;
+    const visible = window.scrollY >= 520;
+    toTop.classList.toggle("is-visible", visible);
+    toTop.setAttribute("aria-hidden", String(!visible));
+    toTop.tabIndex = visible ? 0 : -1;
   };
   window.addEventListener("scroll", toggle, { passive: true });
   toggle();
@@ -873,6 +983,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  initPreloader();
+  initParticles();
+
   renderSkills();
   renderProjectFilters();
   renderProjects();
@@ -886,6 +999,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initRoleTyping();
   initProjectControls();
   initContactActions();
+  initMagneticButtons();
 
   syncGitHubLive();
 });

@@ -30,6 +30,19 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <span class="preloader-mark">AR</span>
+      <span class="preloader-bar"><i></i></span>
+    </div>
+  </div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <canvas id="particle-bg"></canvas>
+  </div>
+
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" id="top">
@@ -60,29 +73,29 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-in">
         <div class="hero-copy">
-          <div class="eyebrow">
+          <div class="eyebrow hero-anim" style="--d:0">
             <span class="pulse-dot" aria-hidden="true"></span>
             Karachi, Pakistan &middot; SMIU Computer Science
           </div>
-          <h1>Aseem Raheem</h1>
-          <p class="roles" aria-live="polite">
+          <h1 class="hero-title hero-anim" style="--d:1"><span>Aseem Raheem</span></h1>
+          <p class="roles hero-anim" style="--d:2" aria-live="polite">
             <span class="role-prefix"></span><span id="role">Computer Science Student</span><b class="caret" aria-hidden="true"></b>
           </p>
-          <p class="role-pills" aria-label="Core disciplines">
+          <p class="role-pills hero-anim" style="--d:3" aria-label="Core disciplines">
             <span>Computer Science Student</span>
             <span>AI &amp; Python Enthusiast</span>
             <span>Graphic Designer</span>
             <span>Digital Marketing Enthusiast</span>
           </p>
-          <p class="lead">
+          <p class="lead hero-anim" style="--d:4">
             I design and build practical software across Artificial Intelligence, Python automation, cybersecurity, and full-stack web development &mdash; pairing technical problem-solving with a creative eye for visual design and digital strategy.
           </p>
-          <div class="actions">
-            <a class="btn btn-gold" href="#projects">Explore Projects</a>
+          <div class="actions hero-anim" style="--d:5">
+            <a class="btn btn-gold magnetic" href="#projects">Explore Projects</a>
             <a class="btn btn-line" href="#github">GitHub Activity</a>
             <a class="btn btn-ghost" href="https://github.com/aseemraheem/aseemraheem/blob/main/Aseem_Raheem.pdf" target="_blank" rel="noopener noreferrer">View Resume (PDF)</a>
           </div>
-          <div class="hero-meta">
+          <div class="hero-meta hero-anim" style="--d:6">
             <div class="meta-stat">
               <strong id="hero-repo-count">13</strong>
               <span>Public Repositories</span>
@@ -98,7 +111,7 @@
           </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual hero-anim" style="--d:2">
           <div class="portrait-frame">
             <div class="portrait-aura" aria-hidden="true"></div>
             <div class="portrait-ring" aria-hidden="true"></div>
@@ -115,13 +128,13 @@
     <!-- ABOUT -->
     <section id="about" class="sec alt">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <p class="kicker">Introduction</p>
           <h2>About Me</h2>
         </div>
 
         <div class="about-grid">
-          <div class="about-photo-card reveal">
+          <div class="about-photo-card reveal reveal-left">
             <div class="about-photo-wrap">
               <img src="assets/profile.jpg" alt="Aseem Raheem" width="460" height="460" decoding="async">
             </div>
@@ -133,7 +146,7 @@
             </div>
           </div>
 
-          <div class="about-body reveal">
+          <div class="about-body reveal reveal-right">
             <h3>Building practical software with a blend of engineering and creativity.</h3>
             <p>
               I'm a Computer Science student at <strong>Sindh Madressatul Islam University (SMIU)</strong> in Karachi, passionate about Artificial Intelligence, Python development, information security, and modern web technologies.
@@ -142,19 +155,19 @@
               I learn best by building end-to-end projects &mdash; from AI-driven search and facial recognition systems to two-factor authentication apps, local network monitors, and clean web tools. Alongside software engineering, I work as a freelance graphic designer and digital marketer, helping clients craft visual identities and manage their online presence.
             </p>
             <div class="about-pillars">
-              <article class="pillar">
+              <article class="pillar reveal" style="--stagger:0">
                 <h4>AI &amp; Search Systems</h4>
                 <p>Exploring computer vision, OpenAI-compatible agents, and classical search algorithms like A*, BFS, and DFS.</p>
               </article>
-              <article class="pillar">
+              <article class="pillar reveal" style="--stagger:1">
                 <h4>Python &amp; Web Engineering</h4>
                 <p>Building practical applications with Python, Flask, FastAPI, TypeScript, React, Next.js, and SQL databases.</p>
               </article>
-              <article class="pillar">
+              <article class="pillar reveal" style="--stagger:2">
                 <h4>Security Fundamentals</h4>
                 <p>Implementing TOTP two-factor authentication, bcrypt hashing, JWT sessions, and network monitoring concepts.</p>
               </article>
-              <article class="pillar">
+              <article class="pillar reveal" style="--stagger:3">
                 <h4>Design &amp; Digital Growth</h4>
                 <p>Creating posters, branding assets, SEO audits, and content strategies for local and online clients.</p>
               </article>
@@ -167,7 +180,7 @@
     <!-- SKILLS -->
     <section id="skills" class="sec">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <p class="kicker">Capabilities</p>
           <h2>Technical &amp; Creative Skills</h2>
           <p class="intro">Core languages, frameworks, security concepts, and design tools backed directly by my repositories and freelance work.</p>
@@ -179,7 +192,7 @@
     <!-- PROJECTS -->
     <section id="projects" class="sec alt">
       <div class="wrap">
-        <div class="sec-head projects-head">
+        <div class="sec-head projects-head reveal">
           <div>
             <p class="kicker">Open-Source Portfolio</p>
             <h2>All GitHub Projects</h2>
@@ -216,7 +229,7 @@
     <!-- GITHUB ACTIVITY -->
     <section id="github" class="sec">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <p class="kicker">Open-Source Activity</p>
           <h2>GitHub Statistics &amp; Contributions</h2>
           <p class="intro">Real contribution history, repository metrics, language distribution, and earned GitHub achievements.</p>
@@ -266,7 +279,7 @@
     <!-- EXPERIENCE -->
     <section id="experience" class="sec alt">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <p class="kicker">Practical Background</p>
           <h2>Experience &amp; Training</h2>
           <p class="intro">Hands-on freelance creative work and formal technical training.</p>
@@ -278,7 +291,7 @@
     <!-- EDUCATION -->
     <section id="education" class="sec">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head reveal">
           <p class="kicker">Academic Path</p>
           <h2>Education</h2>
         </div>
@@ -289,7 +302,7 @@
     <!-- CONTACT -->
     <section id="contact" class="sec alt">
       <div class="wrap contact">
-        <div class="contact-info">
+        <div class="contact-info reveal reveal-left">
           <p class="kicker">Connect</p>
           <h2>Let's Work Together</h2>
           <p class="intro">Have a software project, AI collaboration, graphic design brief, or digital marketing inquiry? Reach out directly by email or connect through my verified profiles.</p>
@@ -305,7 +318,7 @@
           <div class="contact-links" id="contact-links"></div>
         </div>
 
-        <form id="contact-form" class="card contact-form" novalidate>
+        <form id="contact-form" class="card contact-form reveal reveal-right" novalidate>
           <h3>Send a Message</h3>
           <p class="muted form-sub">Composes a pre-filled email in your mail client, with instant copy fallback.</p>
           <label>
@@ -321,7 +334,7 @@
             <textarea name="message" rows="5" placeholder="Tell me about your project or idea..." required></textarea>
           </label>
           <div class="form-actions">
-            <button class="btn btn-gold" type="submit">Open in Email App</button>
+            <button class="btn btn-gold magnetic" type="submit">Open in Email App</button>
             <button class="btn btn-line" id="copy-message" type="button">Copy Message</button>
           </div>
           <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
@@ -343,7 +356,12 @@
     </div>
   </footer>
 
-  <a href="#top" class="totop" id="totop" aria-label="Back to top" hidden>&uarr;</a>
+  <a href="#top" class="totop magnetic" id="totop" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="M5 12l7-7 7 7"></path>
+    </svg>
+  </a>
   <script src="script.js"></script>
 </body>
 </html>
